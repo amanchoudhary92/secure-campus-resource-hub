@@ -37,27 +37,27 @@ export function LoginForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="mx-auto grid max-w-md gap-4 rounded-3xl border border-slate-200 bg-white p-6 shadow-soft">
+    <form onSubmit={handleSubmit} className="mx-auto grid max-w-md gap-4 rounded-xl border border-neutral-200 bg-white p-6 shadow-none">
       <div>
-        <h1 className="text-3xl font-black text-slate-950">Login</h1>
-        <p className="mt-2 text-sm text-slate-500">Login as student or admin using email and password.</p>
+        <h1 className="text-3xl font-semibold text-neutral-950">Login</h1>
+        <p className="mt-2 text-sm text-neutral-500">Login as student or admin using email and password.</p>
       </div>
-      {message && <div className="rounded-2xl bg-red-50 p-4 text-sm font-bold text-red-700">{message}</div>}
+      {message && <div className="rounded-xl bg-red-50 p-4 text-sm font-bold text-red-700">{message}</div>}
       <div>
-        <label className="mb-2 block text-sm font-black text-slate-700">Email</label>
+        <label className="mb-2 block text-sm font-semibold text-neutral-700">Email</label>
         <input name="email" type="email" required className="input" placeholder="you@example.com" />
       </div>
       <div>
-        <label className="mb-2 block text-sm font-black text-slate-700">Password</label>
+        <label className="mb-2 block text-sm font-semibold text-neutral-700">Password</label>
         <input name="password" type="password" required className="input" placeholder="Your password" />
       </div>
-      <button disabled={loading} className="inline-flex items-center justify-center gap-2 rounded-2xl bg-blue-600 px-5 py-4 text-sm font-black text-white hover:bg-blue-700 disabled:opacity-70">
+      <button disabled={loading} className="inline-flex items-center justify-center gap-2 rounded-xl bg-neutral-900 px-5 py-4 text-sm font-semibold text-white hover:bg-neutral-700 disabled:opacity-70">
         {loading ? <Loader2 className="h-5 w-5 animate-spin" /> : <LogIn className="h-5 w-5" />}
         Login
       </button>
       <div className="flex items-center justify-between text-sm">
-        <Link href="/register" className="font-black text-blue-700">Create account</Link>
-        <Link href="/forgot-password" className="font-black text-blue-700">Forgot password?</Link>
+        <Link href="/register" className="font-semibold text-neutral-700">Create account</Link>
+        <Link href="/forgot-password" className="font-semibold text-neutral-700">Forgot password?</Link>
       </div>
     </form>
   );
