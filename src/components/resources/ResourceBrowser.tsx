@@ -43,13 +43,13 @@ function SelectFilter({
 }) {
   return (
     <label className="block">
-      <span className="mb-2 block text-xs font-black uppercase tracking-wide text-slate-500">
+      <span className="mb-2 block text-xs font-semibold uppercase tracking-wide text-neutral-500">
         {label}
       </span>
       <select
         value={value}
         onChange={(event) => onChange(event.target.value)}
-        className="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm font-bold text-slate-700 outline-none ring-blue-100 transition focus:border-blue-500 focus:ring-4"
+        className="w-full rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-bold text-neutral-700 outline-none ring-neutral-100 transition focus:border-neutral-700 focus:ring-4"
       >
         {options.map((item) => (
           <option key={item}>{item}</option>
@@ -121,17 +121,17 @@ export function ResourceBrowser({
 
   return (
     <div className="space-y-6">
-      <div className="rounded-[1.75rem] border border-slate-200 bg-white p-4 shadow-soft md:p-5">
+      <div className="rounded-xl border border-neutral-200 bg-white p-4 shadow-none md:p-5">
         <div className="mb-4 flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
           <div>
-            <div className="inline-flex items-center gap-2 rounded-full bg-blue-50 px-3 py-1 text-xs font-black uppercase tracking-wide text-blue-700">
+            <div className="inline-flex items-center gap-2 rounded-full bg-neutral-100 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-neutral-700">
               <SlidersHorizontal className="h-3.5 w-3.5" />
               Smart filters
             </div>
-            <h2 className="mt-3 text-xl font-black text-slate-950">
+            <h2 className="mt-3 text-xl font-semibold text-neutral-950">
               Find the right resource faster
             </h2>
-            <p className="mt-1 text-sm text-slate-500">
+            <p className="mt-1 text-sm text-neutral-500">
               Search by title, subject, tags, summary, semester, branch, or file name.
             </p>
           </div>
@@ -139,7 +139,7 @@ export function ResourceBrowser({
           {activeFilterCount > 0 && (
             <button
               onClick={clearFilters}
-              className="inline-flex items-center justify-center gap-2 rounded-2xl bg-slate-100 px-4 py-3 text-xs font-black text-slate-700 transition hover:bg-slate-200"
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-neutral-100 px-4 py-3 text-xs font-semibold text-neutral-700 transition hover:bg-neutral-200"
             >
               <RotateCcw className="h-4 w-4" />
               Clear filters
@@ -149,15 +149,15 @@ export function ResourceBrowser({
 
         <div className="grid gap-3 lg:grid-cols-[1.4fr_1fr_1fr_1fr_1fr]">
           <label className="block">
-            <span className="mb-2 block text-xs font-black uppercase tracking-wide text-slate-500">
+            <span className="mb-2 block text-xs font-semibold uppercase tracking-wide text-neutral-500">
               Search
             </span>
             <div className="relative">
-              <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+              <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-neutral-500" />
               <input
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
-                className="w-full rounded-2xl border border-slate-200 bg-white py-3 pl-11 pr-4 text-sm font-bold text-slate-700 outline-none ring-blue-100 transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-4"
+                className="w-full rounded-xl border border-neutral-200 bg-white py-3 pl-11 pr-4 text-sm font-bold text-neutral-700 outline-none ring-neutral-100 transition placeholder:text-neutral-500 focus:border-neutral-700 focus:ring-4"
                 placeholder="Search notes, PYQs, DBMS, CN..."
               />
             </div>
@@ -170,15 +170,15 @@ export function ResourceBrowser({
         </div>
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-3xl border border-slate-200 bg-white px-5 py-4 text-sm text-slate-500 shadow-soft">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-neutral-200 bg-white px-5 py-4 text-sm text-neutral-500 shadow-none">
         <p>
           Showing{" "}
-          <b className="text-slate-950">{filteredResources.length}</b> of{" "}
-          <b className="text-slate-950">{resources.length}</b> approved resources
+          <b className="text-neutral-950">{filteredResources.length}</b> of{" "}
+          <b className="text-neutral-950">{resources.length}</b> approved resources
         </p>
 
-        <div className="inline-flex items-center gap-2 rounded-full bg-slate-50 px-3 py-2 text-xs font-black text-slate-600">
-          <Filter className="h-4 w-4 text-blue-600" />
+        <div className="inline-flex items-center gap-2 rounded-full bg-neutral-50 px-3 py-2 text-xs font-semibold text-neutral-600">
+          <Filter className="h-4 w-4 text-neutral-700" />
           {activeFilterCount} active filter{activeFilterCount === 1 ? "" : "s"}
         </div>
       </div>
@@ -190,24 +190,24 @@ export function ResourceBrowser({
           ))}
         </div>
       ) : (
-        <div className="rounded-[1.75rem] border border-dashed border-slate-300 bg-white p-10 text-center shadow-soft">
-          <div className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-slate-100 text-slate-500">
+        <div className="rounded-xl border border-dashed border-neutral-300 bg-white p-10 text-center shadow-none">
+          <div className="mx-auto grid h-14 w-14 place-items-center rounded-xl bg-neutral-100 text-neutral-500">
             <Search className="h-6 w-6" />
           </div>
-          <h3 className="mt-4 text-xl font-black text-slate-950">No resources found</h3>
-          <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-slate-500">
+          <h3 className="mt-4 text-xl font-semibold text-neutral-950">No resources found</h3>
+          <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-neutral-500">
             Try a different keyword, branch, semester, or resource type. You can also request missing material from the Requests page.
           </p>
           <div className="mt-5 flex justify-center gap-3">
             <button
               onClick={clearFilters}
-              className="rounded-2xl bg-slate-100 px-4 py-2 text-xs font-black text-slate-700 hover:bg-slate-200"
+              className="rounded-xl bg-neutral-100 px-4 py-2 text-xs font-semibold text-neutral-700 hover:bg-neutral-200"
             >
               Reset filters
             </button>
             <a
               href="/requests"
-              className="rounded-2xl bg-blue-600 px-4 py-2 text-xs font-black text-white hover:bg-blue-700"
+              className="rounded-xl bg-neutral-900 px-4 py-2 text-xs font-semibold text-white hover:bg-neutral-700"
             >
               Request resource
             </a>
