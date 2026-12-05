@@ -4,27 +4,14 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { type FormEvent, useEffect, useState } from "react";
 import {
-  Bookmark,
-  FileText,
-  Home,
-  LogIn,
-  LogOut,
-  Search,
-  ShieldCheck,
-  UploadCloud,
-  User,
-  Users,
-  WandSparkles,
-  ClipboardList,
-  CopyX,
-  ListChecks,
+  FileText, Home, LogIn, LogOut, Search, ShieldCheck, UploadCloud,
+  User, Users, ClipboardList, CopyX, ListChecks, GraduationCap, Menu, X,
 } from "lucide-react";
 
 const navItems = [
   { href: "/dashboard", label: "Dashboard", icon: Home },
   { href: "/resources", label: "Resources", icon: FileText },
   { href: "/upload", label: "Upload", icon: UploadCloud },
-  { href: "/bookmarks", label: "Bookmarks", icon: Bookmark },
   { href: "/requests", label: "Requests", icon: ClipboardList },
   { href: "/admin", label: "Admin", icon: ShieldCheck, adminOnly: true },
   { href: "/admin/users", label: "Users", icon: Users, adminOnly: true },
@@ -41,17 +28,20 @@ type Profile = {
   semester?: string | null;
 };
 
-export function AppShell({ children }: { children: React.ReactNode }) {
+export function AppShell({ children, dashboardWelcome = false }: { children: React.ReactNode; dashboardWelcome?: boolean }) {
   const pathname = usePathname();
   const router = useRouter();
   const [profile, setProfile] = useState<Profile | null>(null);
+  const [profileLoading, setProfileLoading] = useState(true);
   const [globalSearch, setGlobalSearch] = useState("");
+  const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
     fetch("/api/auth/me")
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => setProfile(data?.profile || null))
-      .catch(() => setProfile(null));
+      .catch(() => setProfile(null))
+      .finally(() => setProfileLoading(false));
   }, []);
 
   function submitGlobalSearch(event: FormEvent<HTMLFormElement>) {
@@ -69,77 +59,58 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   const initials = profile?.full_name
     ? profile.full_name.split(" ").map((p) => p[0]).join("").slice(0, 2).toUpperCase()
-    : "AC";
+    : "?";
 
   return (
-    <div className="grid min-h-screen bg-slate-50 lg:grid-cols-[280px_1fr]">
-      <aside className="border-r border-slate-200 bg-white/90 p-5 lg:sticky lg:top-0 lg:h-screen">
-        <Link href="/dashboard" className="mb-8 flex items-center gap-3">
-          <div className="grid h-12 w-12 place-items-center rounded-2xl bg-gradient-to-br from-blue-600 to-teal-500 text-2xl text-white shadow-soft">📚</div>
-          <div>
-            <p className="text-lg font-black text-slate-950">Campus Resource Hub</p>
-            <p className="text-xs text-slate-500">Share. Learn. Succeed.</p>
+    <div className="ch-shell ch6-shell min-h-screen" data-workspace-page={pathname}>
+      <aside className="ch-sidebar ch6-sidebar border-b border-neutral-200 bg-white lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col lg:border-b-0 lg:border-r">
+        <div className="flex items-center justify-between px-5 py-5 lg:px-5 lg:py-6">
+          <Link href="/dashboard" className="flex items-center gap-2.5 text-xl font-bold tracking-tight text-neutral-950">
+            <span className="ch-brandmark"><GraduationCap className="h-5 w-5" aria-hidden="true" /></span>CampusHub
+          </Link>
+          <button type="button" className="ui-icon-button lg:hidden" aria-label={mobileOpen ? "Close navigation" : "Open navigation"} aria-expanded={mobileOpen} aria-controls="campus-navigation" onClick={() => setMobileOpen(!mobileOpen)}>
+            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
+        </div>
+        <div id="campus-navigation" className={`${mobileOpen ? "flex" : "hidden"} min-h-0 flex-1 flex-col lg:flex`}>
+          <nav aria-label="Main navigation" className="flex-1 space-y-1 overflow-y-auto px-3 pb-4 pt-2 lg:px-3">
+            <p className="ch6-nav-label">WORKSPACE</p>
+            {navItems.map((item) => {
+              if ("adminOnly" in item && item.adminOnly && profile?.role !== "ADMIN") return null;
+              const Icon = item.icon;
+              const active = pathname === item.href || (item.href === "/admin" && pathname === "/admin");
+              return (
+                <div key={item.href}>{item.href === "/admin" && <p className="ch6-nav-label ch6-nav-admin">ADMINISTRATION</p>}{item.href === "/profile" && <p className="ch6-nav-label ch6-nav-admin">ACCOUNT</p>}<Link href={item.href} aria-current={active ? "page" : undefined} onClick={() => setMobileOpen(false)} className={`ch-side-link flex min-h-11 items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium ${active ? "ch-active" : "text-neutral-700 hover:bg-neutral-100 hover:text-neutral-950"}`}>
+                  <Icon className="h-[19px] w-[19px] shrink-0" aria-hidden="true" />
+                  <span>{item.label}</span>
+                </Link></div>
+              );
+            })}
+          </nav>
+          <div className="ch6-study-tip mx-3 mb-4 rounded-xl border border-neutral-200 p-3.5 text-sm text-neutral-600">
+            <div className="flex items-center gap-2 font-semibold text-neutral-900"><GraduationCap className="h-4 w-4" /> Your study space</div>
+            <p className="mt-2 text-xs leading-5">Discover something new, or help a classmate by sharing what you know.</p>
+            <Link href="/upload" className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-neutral-950 underline-offset-4 hover:underline">Upload resource <span aria-hidden="true">→</span></Link>
           </div>
-        </Link>
-
-        <nav className="space-y-2">
-          {navItems.map((item) => {
-            if ("adminOnly" in item && item.adminOnly && profile?.role !== "ADMIN") return null;
-            const Icon = item.icon;
-            const active = pathname === item.href || (item.href === "/admin" && pathname === "/admin");
-
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                className={`flex items-center gap-3 rounded-2xl px-4 py-3 text-sm font-bold transition ${
-                  active ? "bg-blue-50 text-blue-700" : "text-slate-600 hover:bg-slate-100 hover:text-slate-950"
-                }`}
-              >
-                <Icon className="h-5 w-5" />
-                {item.label}
-              </Link>
-            );
-          })}
-        </nav>
-
-        <div className="mt-8 rounded-3xl bg-gradient-to-br from-blue-600 to-teal-500 p-5 text-white shadow-soft">
-          <WandSparkles className="mb-3 h-7 w-7" />
-          <h3 className="font-black">Moderation Mode</h3>
-          <p className="mt-2 text-sm leading-6 text-blue-50">Uploads stay pending until admin approval. Unsafe file types are blocked automatically.</p>
-          <Link href="/upload" className="mt-4 inline-flex w-full items-center justify-center rounded-2xl bg-white px-4 py-3 text-sm font-black text-blue-700">Upload Resource</Link>
+          <div className="border-t border-neutral-200 px-4 py-4">
+            {profile ? <div className="flex items-center gap-2.5"><Link href="/profile" className="flex min-w-0 flex-1 items-center gap-2.5" aria-label="Open profile"><span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-neutral-900 text-xs font-semibold text-white">{initials}</span><span className="min-w-0"><span className="block truncate text-sm font-semibold">{profile.full_name}</span><span className="block truncate text-xs text-neutral-500">{profile.role}{profile.branch ? ` • ${profile.branch}` : ""}</span></span></Link><button onClick={logout} className="ui-icon-button" aria-label="Logout" title="Logout"><LogOut className="h-4 w-4" /></button></div> : <Link href="/login" className="ui-primary w-full"><LogIn className="h-4 w-4" /> Login</Link>}
+          </div>
         </div>
       </aside>
-
-      <main className="min-w-0">
-        <header className="sticky top-0 z-20 flex flex-col gap-3 border-b border-slate-200 bg-white/85 px-5 py-4 backdrop-blur md:flex-row md:items-center md:justify-between">
-          <form onSubmit={submitGlobalSearch} className="relative w-full max-w-2xl">
-            <Search className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400" />
-            <input
-              value={globalSearch}
-              onChange={(event) => setGlobalSearch(event.target.value)}
-              className="w-full rounded-2xl border border-slate-200 bg-slate-50 py-3 pl-12 pr-4 text-sm outline-none ring-blue-100 transition focus:border-blue-500 focus:ring-4"
-              placeholder="Search notes, subjects, topics or keywords..."
-            />
+      <main className="flex min-h-screen min-w-0 flex-col">
+        <header className="ch-topbar ch6-topbar sticky top-0 z-20 flex flex-wrap items-center gap-3 border-b border-neutral-200 px-4 py-3.5 sm:px-6 lg:px-7">
+          <span className="ch6-breadcrumb">{navItems.find(item => item.href === pathname)?.label || "CampusHub"}</span>
+          <form onSubmit={submitGlobalSearch} role="search" className="relative w-full min-w-0 flex-1 sm:max-w-xl">
+            <Search className="pointer-events-none absolute left-3 top-1/2 h-[19px] w-[19px] -translate-y-1/2 text-neutral-600" aria-hidden="true" />
+            <input value={globalSearch} onChange={(event) => setGlobalSearch(event.target.value)} className="w-full rounded-xl border border-neutral-200 bg-white py-2.5 pl-10 pr-3 text-sm outline-none focus:border-neutral-500 focus:ring-2 focus:ring-neutral-200" placeholder="Search resources, subjects, notes…" aria-label="Search resources" />
           </form>
-
-          <div className="flex items-center gap-3">
-            {profile ? (
-              <>
-                <div className="grid h-11 w-11 place-items-center rounded-full bg-blue-50 font-black text-blue-700">{initials}</div>
-                <div>
-                  <p className="text-sm font-black text-slate-950">{profile.full_name}</p>
-                  <p className="text-xs text-slate-500">{profile.role} {profile.branch ? `• ${profile.branch}` : ""}</p>
-                </div>
-                <button onClick={logout} className="inline-flex items-center gap-2 rounded-2xl bg-slate-100 px-3 py-2 text-xs font-black text-slate-700 hover:bg-slate-200"><LogOut className="h-4 w-4" /> Logout</button>
-              </>
-            ) : (
-              <Link href="/login" className="inline-flex items-center gap-2 rounded-2xl bg-blue-600 px-4 py-3 text-sm font-black text-white"><LogIn className="h-4 w-4" /> Login</Link>
-            )}
-          </div>
+          {profile ? <Link href="/profile" aria-label="Open profile" className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-neutral-900 text-sm font-semibold text-white">{initials}</Link> : <Link href="/login" className="ui-secondary shrink-0"><LogIn className="h-4 w-4" /> Login</Link>}
         </header>
-
-        <div className="p-5 md:p-8">{children}</div>
+        <div className="ch-content ch6-content flex-1">
+          {dashboardWelcome && <div className="ch6-welcome ch-enter"><div className="min-w-0"><p className="ch6-welcome-date">YOUR PERSONAL WORKSPACE</p><h1 className="ch-v4-welcome ch6-welcome-title">{profile?.full_name?.trim() ? `Welcome back, ${profile.full_name.trim().split(/\s+/)[0]}!` : profileLoading ? "Welcome back!" : "Welcome to CampusHub."}</h1><p className="mt-2 max-w-xl text-sm leading-6 text-neutral-600">Ready to learn, explore and grow today? Let's make it count.</p></div><Link href="/upload" className="ui-primary"><UploadCloud className="h-4 w-4"/> Share a resource</Link></div>}
+          {children}
+        </div>
+        <footer className="ch-v4-footer border-t border-neutral-200 bg-white px-4 py-5 sm:px-6 lg:px-9" aria-label="Workspace footer"><div className="mx-auto flex max-w-[1500px] flex-wrap items-center justify-between gap-4 text-xs text-neutral-600"><span>© {new Date().getFullYear()} CampusHub. All rights reserved.</span><nav aria-label="Footer navigation" className="flex flex-wrap gap-x-5 gap-y-2"><Link href="/">Home</Link><Link href="/resources">Resources</Link><Link href="/requests">Requests</Link></nav></div></footer>
       </main>
     </div>
   );

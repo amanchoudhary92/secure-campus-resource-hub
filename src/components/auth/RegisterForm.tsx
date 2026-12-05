@@ -88,24 +88,24 @@ export function RegisterForm() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="mx-auto grid max-w-2xl gap-4 rounded-3xl border border-slate-200 bg-white p-6 shadow-soft"
+      className="mx-auto grid max-w-2xl gap-4 rounded-xl border border-neutral-200 bg-white p-6 shadow-none"
     >
       <div>
-        <h1 className="text-3xl font-black text-slate-950">Create account</h1>
-        <p className="mt-2 text-sm text-slate-500">
+        <h1 className="text-3xl font-semibold text-neutral-950">Create account</h1>
+        <p className="mt-2 text-sm text-neutral-500">
           Create a student account to upload, request, and access approved academic resources.
         </p>
       </div>
 
       {message && (
-        <div className="rounded-2xl bg-red-50 p-4 text-sm font-bold text-red-700">
+        <div className="rounded-xl bg-red-50 p-4 text-sm font-bold text-red-700">
           {message}
         </div>
       )}
 
       <div className="grid gap-4 md:grid-cols-2">
         <div>
-          <label className="mb-2 block text-sm font-black text-slate-700">
+          <label className="mb-2 block text-sm font-semibold text-neutral-700">
             Full name
           </label>
           <input
@@ -123,7 +123,7 @@ export function RegisterForm() {
         </div>
 
         <div>
-          <label className="mb-2 block text-sm font-black text-slate-700">
+          <label className="mb-2 block text-sm font-semibold text-neutral-700">
             Username
           </label>
           <input
@@ -141,7 +141,7 @@ export function RegisterForm() {
         </div>
 
         <div className="md:col-span-2">
-          <label className="mb-2 block text-sm font-black text-slate-700">
+          <label className="mb-2 block text-sm font-semibold text-neutral-700">
             Email
           </label>
           <input
@@ -154,7 +154,7 @@ export function RegisterForm() {
         </div>
 
         <div>
-          <label className="mb-2 block text-sm font-black text-slate-700">
+          <label className="mb-2 block text-sm font-semibold text-neutral-700">
             Password
           </label>
           <input
@@ -168,7 +168,7 @@ export function RegisterForm() {
         </div>
 
         <div>
-          <label className="mb-2 block text-sm font-black text-slate-700">
+          <label className="mb-2 block text-sm font-semibold text-neutral-700">
             Confirm Password
           </label>
           <input
@@ -182,7 +182,7 @@ export function RegisterForm() {
         </div>
 
         <div>
-          <label className="mb-2 block text-sm font-black text-slate-700">
+          <label className="mb-2 block text-sm font-semibold text-neutral-700">
             Branch
           </label>
           <select name="branch" className="input">
@@ -195,7 +195,7 @@ export function RegisterForm() {
         </div>
 
         <div>
-          <label className="mb-2 block text-sm font-black text-slate-700">
+          <label className="mb-2 block text-sm font-semibold text-neutral-700">
             Semester
           </label>
           <select name="semester" className="input">
@@ -211,7 +211,7 @@ export function RegisterForm() {
         </div>
 
         <div className="md:col-span-2">
-          <label className="mb-2 block text-sm font-black text-slate-700">
+          <label className="mb-2 block text-sm font-semibold text-neutral-700">
             Enrollment number
           </label>
           <input name="enrollmentNo" className="input" placeholder="Optional" />
@@ -220,15 +220,15 @@ export function RegisterForm() {
 
       <button
         disabled={loading || hasNameWarning}
-        className="inline-flex items-center justify-center gap-2 rounded-2xl bg-blue-600 px-5 py-4 text-sm font-black text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-70"
+        className="inline-flex items-center justify-center gap-2 rounded-xl bg-neutral-900 px-5 py-4 text-sm font-semibold text-white hover:bg-neutral-700 disabled:cursor-not-allowed disabled:opacity-70"
       >
         {loading ? <Loader2 className="h-5 w-5 animate-spin" /> : <UserPlus className="h-5 w-5" />}
         Register
       </button>
 
-      <p className="text-center text-sm text-slate-500">
+      <p className="text-center text-sm text-neutral-500">
         Already have an account?{" "}
-        <Link href="/login" className="font-black text-blue-700">
+        <Link href="/login" className="font-semibold text-neutral-700">
           Login
         </Link>
       </p>

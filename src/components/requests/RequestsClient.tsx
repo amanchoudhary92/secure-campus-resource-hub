@@ -218,18 +218,18 @@ export function RequestsClient({
 
   if (!profile) {
     return (
-      <div className="rounded-[1.75rem] border border-amber-200 bg-amber-50 p-8 shadow-soft">
-        <div className="grid h-12 w-12 place-items-center rounded-2xl bg-white text-amber-700 shadow-sm">
+      <div className="rounded-xl border border-amber-200 bg-amber-50 p-8 shadow-none">
+        <div className="grid h-12 w-12 place-items-center rounded-xl bg-white text-amber-700 shadow-none">
           <Lock className="h-6 w-6" />
         </div>
-        <h2 className="mt-4 text-2xl font-black text-amber-950">Login required</h2>
+        <h2 className="mt-4 text-2xl font-semibold text-amber-950">Login required</h2>
         <p className="mt-2 max-w-2xl text-sm leading-6 text-amber-900">
           Resource requests are visible only to logged-in students and admins.
           Please login to view existing requests or post a new request.
         </p>
         <a
           href="/login"
-          className="mt-5 inline-flex rounded-2xl bg-blue-600 px-5 py-3 text-sm font-black text-white hover:bg-blue-700"
+          className="mt-5 inline-flex rounded-xl bg-neutral-900 px-5 py-3 text-sm font-semibold text-white hover:bg-neutral-700"
         >
           Login to Continue
         </a>
@@ -240,16 +240,16 @@ export function RequestsClient({
   return (
     <div className="space-y-6">
       <div className="grid gap-6 lg:grid-cols-[0.95fr_1.05fr]">
-        <div className="rounded-[1.75rem] border border-slate-200 bg-white p-5 shadow-soft md:p-6">
+        <div className="rounded-xl border border-neutral-200 bg-white p-5 shadow-none md:p-6">
           <div className="flex items-start gap-3">
-            <div className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-blue-50 text-blue-600 ring-1 ring-blue-100">
+            <div className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-neutral-100 text-neutral-700 ring-1 ring-neutral-100">
               <ClipboardList className="h-6 w-6" />
             </div>
             <div>
-              <h2 className="text-xl font-black text-slate-950">
+              <h2 className="text-xl font-semibold text-neutral-950">
                 Post a Resource Request
               </h2>
-              <p className="mt-1 text-sm leading-6 text-slate-500">
+              <p className="mt-1 text-sm leading-6 text-neutral-500">
                 Ask classmates or seniors for missing notes, PYQs, lab files,
                 assignments, or syllabus documents. Requests auto-expire after 7 days.
               </p>
@@ -259,7 +259,7 @@ export function RequestsClient({
           <form onSubmit={handleSubmit} className="mt-5 grid gap-4">
             {message ? (
               <div
-                className={`flex items-start gap-3 rounded-2xl p-4 text-sm font-bold leading-6 ${
+                className={`flex items-start gap-3 rounded-xl p-4 text-sm font-bold leading-6 ${
                   message.tone === "success"
                     ? "bg-green-50 text-green-700 ring-1 ring-green-100"
                     : "bg-red-50 text-red-700 ring-1 ring-red-100"
@@ -275,7 +275,7 @@ export function RequestsClient({
             ) : null}
 
             <div>
-              <label className="mb-2 block text-sm font-black text-slate-700">
+              <label className="mb-2 block text-sm font-semibold text-neutral-700">
                 Request title
               </label>
               <input
@@ -288,7 +288,7 @@ export function RequestsClient({
 
             <div className="grid gap-4 md:grid-cols-2">
               <div>
-                <label className="mb-2 block text-sm font-black text-slate-700">
+                <label className="mb-2 block text-sm font-semibold text-neutral-700">
                   Subject
                 </label>
                 <input
@@ -300,7 +300,7 @@ export function RequestsClient({
               </div>
 
               <div>
-                <label className="mb-2 block text-sm font-black text-slate-700">
+                <label className="mb-2 block text-sm font-semibold text-neutral-700">
                   Resource Type
                 </label>
                 <select name="resourceType" className="input">
@@ -313,7 +313,7 @@ export function RequestsClient({
 
             <div className="grid gap-4 md:grid-cols-2">
               <div>
-                <label className="mb-2 block text-sm font-black text-slate-700">
+                <label className="mb-2 block text-sm font-semibold text-neutral-700">
                   Branch
                 </label>
                 <select name="branch" className="input">
@@ -324,7 +324,7 @@ export function RequestsClient({
               </div>
 
               <div>
-                <label className="mb-2 block text-sm font-black text-slate-700">
+                <label className="mb-2 block text-sm font-semibold text-neutral-700">
                   Semester
                 </label>
                 <select name="semester" className="input">
@@ -336,7 +336,7 @@ export function RequestsClient({
             </div>
 
             <div>
-              <label className="mb-2 block text-sm font-black text-slate-700">
+              <label className="mb-2 block text-sm font-semibold text-neutral-700">
                 What do you need?
               </label>
               <textarea
@@ -350,7 +350,7 @@ export function RequestsClient({
 
             <button
               disabled={loading}
-              className="inline-flex items-center justify-center gap-2 rounded-2xl bg-blue-600 px-5 py-4 text-sm font-black text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-70"
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-neutral-900 px-5 py-4 text-sm font-semibold text-white hover:bg-neutral-700 disabled:cursor-not-allowed disabled:opacity-70"
             >
               {loading ? (
                 <Loader2 className="h-4 w-4 animate-spin" />
@@ -362,59 +362,59 @@ export function RequestsClient({
           </form>
         </div>
 
-        <div className="rounded-[1.75rem] border border-slate-200 bg-white p-5 shadow-soft md:p-6">
+        <div className="rounded-xl border border-neutral-200 bg-white p-5 shadow-none md:p-6">
           <div className="flex items-start gap-3">
-            <div className="grid h-12 w-12 place-items-center rounded-2xl bg-indigo-50 text-indigo-700 ring-1 ring-indigo-100">
+            <div className="grid h-12 w-12 place-items-center rounded-xl bg-neutral-100 text-neutral-700 ring-1 ring-neutral-100">
               <FileQuestion className="h-6 w-6" />
             </div>
             <div>
-              <h2 className="text-xl font-black text-slate-950">
+              <h2 className="text-xl font-semibold text-neutral-950">
                 How requests work
               </h2>
-              <p className="mt-1 text-sm leading-6 text-slate-500">
+              <p className="mt-1 text-sm leading-6 text-neutral-500">
                 A lightweight workflow for missing academic material.
               </p>
             </div>
           </div>
 
-          <div className="mt-5 grid gap-3 text-sm leading-6 text-slate-600">
+          <div className="mt-5 grid gap-3 text-sm leading-6 text-neutral-600">
             {[
               "A logged-in student posts a request for missing notes, PYQs, or lab files.",
               "Other students can upload the matching resource from the Upload page.",
               "Uploaded files still go through validation and admin review before public visibility.",
               "Requests automatically expire after 7 days to keep the board clean.",
             ].map((item, index) => (
-              <div key={item} className="rounded-2xl bg-slate-50 p-4">
-                <b className="mr-2 text-blue-700">{index + 1}.</b>
+              <div key={item} className="rounded-xl bg-neutral-50 p-4">
+                <b className="mr-2 text-neutral-700">{index + 1}.</b>
                 {item}
               </div>
             ))}
           </div>
 
-          <div className="mt-5 rounded-2xl bg-blue-50 p-4 text-sm font-bold leading-6 text-blue-800 ring-1 ring-blue-100">
+          <div className="mt-5 rounded-xl bg-neutral-100 p-4 text-sm font-bold leading-6 text-neutral-700 ring-1 ring-neutral-100">
             Posting and viewing requests both require login. Request records stay tied to student accounts for accountability.
           </div>
         </div>
       </div>
 
-      <div className="rounded-[1.75rem] border border-slate-200 bg-white p-5 shadow-soft md:p-6">
+      <div className="rounded-xl border border-neutral-200 bg-white p-5 shadow-none md:p-6">
         <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div>
-            <div className="inline-flex items-center gap-2 rounded-full bg-slate-100 px-3 py-1 text-xs font-black uppercase tracking-wide text-slate-600">
+            <div className="inline-flex items-center gap-2 rounded-full bg-neutral-100 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-neutral-600">
               <ClipboardList className="h-3.5 w-3.5" />
               Open board
             </div>
-            <h2 className="mt-3 text-xl font-black text-slate-950">
+            <h2 className="mt-3 text-xl font-semibold text-neutral-950">
               Open Resource Requests
             </h2>
-            <p className="mt-1 max-w-3xl text-sm leading-6 text-slate-500">
+            <p className="mt-1 max-w-3xl text-sm leading-6 text-neutral-500">
               Logged-in students can view requests and upload matching academic
               resources. Old requests are removed automatically after 7 days.
             </p>
           </div>
 
           <div className="relative w-full md:max-w-sm">
-            <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+            <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-neutral-500" />
             <input
               value={query}
               onChange={(event) => setQuery(event.target.value)}
@@ -445,19 +445,19 @@ export function RequestsClient({
           />
           <button
             onClick={clearFilters}
-            className="inline-flex items-center justify-center gap-2 rounded-2xl bg-slate-100 px-4 py-3 text-sm font-black text-slate-700 hover:bg-slate-200"
+            className="inline-flex items-center justify-center gap-2 rounded-xl bg-neutral-100 px-4 py-3 text-sm font-semibold text-neutral-700 hover:bg-neutral-200"
           >
             <RotateCcw className="h-4 w-4" />
             Clear filters
           </button>
         </div>
 
-        <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-slate-50 px-4 py-3 text-sm text-slate-500">
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-xl bg-neutral-50 px-4 py-3 text-sm text-neutral-500">
           <p>
-            Showing <b className="text-slate-950">{filteredRequests.length}</b> of{" "}
-            <b className="text-slate-950">{requests.length}</b> requests
+            Showing <b className="text-neutral-950">{filteredRequests.length}</b> of{" "}
+            <b className="text-neutral-950">{requests.length}</b> requests
           </p>
-          <p className="text-xs font-black text-slate-600">
+          <p className="text-xs font-semibold text-neutral-600">
             {activeFilterCount} active filter{activeFilterCount === 1 ? "" : "s"}
           </p>
         </div>
@@ -471,36 +471,36 @@ export function RequestsClient({
             return (
               <article
                 key={request.id}
-                className="rounded-[1.5rem] border border-slate-200 bg-slate-50 p-5 transition hover:border-blue-200 hover:bg-white hover:shadow-soft"
+                className="rounded-xl border border-neutral-200 bg-neutral-50 p-5 transition hover:border-neutral-200 hover:bg-white hover:shadow-none"
               >
                 <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
                   <div>
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className={`rounded-full px-3 py-1 text-xs font-black ring-1 ${statusClass(request.status)}`}>
+                      <span className={`rounded-full px-3 py-1 text-xs font-semibold ring-1 ${statusClass(request.status)}`}>
                         {request.status}
                       </span>
-                      <span className="rounded-full bg-blue-50 px-3 py-1 text-xs font-black text-blue-700 ring-1 ring-blue-100">
+                      <span className="rounded-full bg-neutral-100 px-3 py-1 text-xs font-semibold text-neutral-700 ring-1 ring-neutral-100">
                         {request.resource_type}
                       </span>
-                      <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-black text-slate-600 ring-1 ring-slate-200">
+                      <span className="rounded-full bg-neutral-100 px-3 py-1 text-xs font-semibold text-neutral-600 ring-1 ring-neutral-200">
                         {request.branch} • {request.semester}
                       </span>
-                      <span className="rounded-full bg-amber-50 px-3 py-1 text-xs font-black text-amber-700 ring-1 ring-amber-100">
+                      <span className="rounded-full bg-amber-50 px-3 py-1 text-xs font-semibold text-amber-700 ring-1 ring-amber-100">
                         Expires in {remainingDays} day{remainingDays === 1 ? "" : "s"}
                       </span>
                     </div>
 
-                    <h3 className="mt-3 text-lg font-black text-slate-950">
+                    <h3 className="mt-3 text-lg font-semibold text-neutral-950">
                       {request.title}
                     </h3>
-                    <p className="mt-1 text-sm font-bold text-slate-600">
+                    <p className="mt-1 text-sm font-bold text-neutral-600">
                       {request.subject}
                     </p>
-                    <p className="mt-2 max-w-4xl text-sm leading-6 text-slate-600">
+                    <p className="mt-2 max-w-4xl text-sm leading-6 text-neutral-600">
                       {request.description}
                     </p>
 
-                    <div className="mt-4 flex flex-wrap items-center gap-3 text-xs font-bold text-slate-500">
+                    <div className="mt-4 flex flex-wrap items-center gap-3 text-xs font-bold text-neutral-500">
                       <span className="inline-flex items-center gap-1">
                         <UserRound className="h-3.5 w-3.5" />
                         Requested by {request.requested_by_name}
@@ -518,7 +518,7 @@ export function RequestsClient({
                   <div className="flex shrink-0 flex-wrap gap-2">
                     <a
                       href="/upload"
-                      className="inline-flex items-center gap-2 rounded-2xl bg-blue-600 px-4 py-2 text-xs font-black text-white hover:bg-blue-700"
+                      className="inline-flex items-center gap-2 rounded-xl bg-neutral-900 px-4 py-2 text-xs font-semibold text-white hover:bg-neutral-700"
                     >
                       <UploadCloud className="h-3.5 w-3.5" />
                       Upload
@@ -528,7 +528,7 @@ export function RequestsClient({
                       <button
                         disabled={deletingId === request.id}
                         onClick={() => deleteRequest(request)}
-                        className="inline-flex items-center gap-1 rounded-2xl bg-red-50 px-4 py-2 text-xs font-black text-red-700 hover:bg-red-100 disabled:opacity-60"
+                        className="inline-flex items-center gap-1 rounded-xl bg-red-50 px-4 py-2 text-xs font-semibold text-red-700 hover:bg-red-100 disabled:opacity-60"
                       >
                         {deletingId === request.id ? (
                           <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -545,14 +545,14 @@ export function RequestsClient({
           })}
 
           {!filteredRequests.length ? (
-            <div className="rounded-[1.5rem] border border-dashed border-slate-300 bg-white p-10 text-center">
-              <div className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-slate-100 text-slate-500">
+            <div className="rounded-xl border border-dashed border-neutral-300 bg-white p-10 text-center">
+              <div className="mx-auto grid h-14 w-14 place-items-center rounded-xl bg-neutral-100 text-neutral-500">
                 <Search className="h-6 w-6" />
               </div>
-              <h3 className="mt-4 text-lg font-black text-slate-950">
+              <h3 className="mt-4 text-lg font-semibold text-neutral-950">
                 No requests found
               </h3>
-              <p className="mt-2 text-sm text-slate-500">
+              <p className="mt-2 text-sm text-neutral-500">
                 Try a different search/filter or submit the first request.
               </p>
             </div>

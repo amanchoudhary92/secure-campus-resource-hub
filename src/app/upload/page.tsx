@@ -1,13 +1,6 @@
+import { WorkspaceHero } from "@/components/ui/WorkspaceHero";
 import Link from "next/link";
-import {
-  AlertTriangle,
-  CheckCircle2,
-  FileCheck2,
-  FileText,
-  Lock,
-  ShieldCheck,
-  UploadCloud,
-} from "lucide-react";
+import { AlertTriangle, CheckCircle2, FileCheck2, Lock, ShieldCheck } from "lucide-react";
 import { AppShell } from "@/components/layout/AppShell";
 import { UploadForm } from "@/components/upload/UploadForm";
 import { getCurrentSession } from "@/lib/auth/session";
@@ -18,85 +11,31 @@ export default async function UploadPage() {
   return (
     <AppShell>
       <section className="space-y-6">
-        <div className="overflow-hidden rounded-[2rem] border border-slate-200 bg-gradient-to-br from-slate-950 via-blue-700 to-teal-600 p-6 text-white shadow-soft md:p-8">
-          <div className="grid gap-6 lg:grid-cols-[1.5fr_1fr] lg:items-end">
-            <div>
-              <div className="inline-flex items-center gap-2 rounded-full bg-white/15 px-4 py-2 text-xs font-black uppercase tracking-[0.2em] text-blue-50 ring-1 ring-white/20">
-                <UploadCloud className="h-4 w-4" />
-                Secure upload workflow
-              </div>
-
-              <h1 className="mt-5 max-w-3xl text-3xl font-black leading-tight md:text-4xl">
-                Upload academic resources for admin review.
-              </h1>
-
-              <p className="mt-3 max-w-2xl text-sm font-medium leading-6 text-blue-50/90 md:text-base">
-                Your file is validated, stored securely, checked for duplicates, and kept private until an admin approves it.
-              </p>
-
-              <div className="mt-6 flex flex-wrap gap-3">
-                <a
-                  href="#upload-form"
-                  className="inline-flex items-center justify-center gap-2 rounded-2xl bg-white px-5 py-3 text-sm font-black text-blue-700 shadow-sm transition hover:bg-blue-50"
-                >
-                  <FileCheck2 className="h-5 w-5" />
-                  Start Upload
-                </a>
-
-                <Link
-                  href="/resources"
-                  className="inline-flex items-center justify-center rounded-2xl border border-white/25 bg-white/10 px-5 py-3 text-sm font-black text-white transition hover:bg-white/15"
-                >
-                  Browse Resources
-                </Link>
-              </div>
-            </div>
-
-            <div className="grid grid-cols-3 gap-3">
-              <div className="rounded-3xl bg-white/12 p-4 ring-1 ring-white/15 backdrop-blur">
-                <ShieldCheck className="mb-3 h-5 w-5 text-blue-100" />
-                <p className="text-2xl font-black">Private</p>
-                <p className="mt-1 text-xs font-bold text-blue-50/80">Storage</p>
-              </div>
-
-              <div className="rounded-3xl bg-white/12 p-4 ring-1 ring-white/15 backdrop-blur">
-                <FileText className="mb-3 h-5 w-5 text-blue-100" />
-                <p className="text-2xl font-black">Hash</p>
-                <p className="mt-1 text-xs font-bold text-blue-50/80">Duplicate check</p>
-              </div>
-
-              <div className="rounded-3xl bg-white/12 p-4 ring-1 ring-white/15 backdrop-blur">
-                <CheckCircle2 className="mb-3 h-5 w-5 text-blue-100" />
-                <p className="text-2xl font-black">Review</p>
-                <p className="mt-1 text-xs font-bold text-blue-50/80">Admin approval</p>
-              </div>
-            </div>
-          </div>
-        </div>
+        <WorkspaceHero kind="upload" title="Share knowledge. Help others grow." description="Give your study materials a second life. Contribute useful notes, question papers and academic documents to your campus." actions={<>{session ? <a href="#upload-form" className="ui-primary">Start upload <span aria-hidden="true">→</span></a> : <a href="/login" className="ui-primary">Sign in <span aria-hidden="true">→</span></a>}<a href="/resources" className="ui-secondary">Browse resources</a></>}/>
 
         {!session ? (
-          <div className="rounded-[1.75rem] border border-amber-200 bg-amber-50 p-8 text-amber-900 shadow-soft">
+          <div className="rounded-xl border border-amber-200 bg-amber-50 p-8 text-amber-900 shadow-none">
             <div className="flex items-start gap-4">
-              <div className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-white text-amber-700 shadow-sm">
+              <div className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-white text-amber-700 shadow-none">
                 <Lock className="h-6 w-6" />
               </div>
 
               <div>
-                <h2 className="text-2xl font-black">Login required</h2>
+                <h2 className="text-2xl font-semibold">Sign in to continue</h2>
                 <p className="mt-2 max-w-2xl text-sm leading-6">
-                  Please login before uploading resources so every upload can be linked to a student account and reviewed safely.
+                  Sign in to share study material with your campus community.
                 </p>
 
                 <div className="mt-5 flex flex-wrap gap-3">
                   <Link
                     href="/login"
-                    className="rounded-2xl bg-blue-600 px-5 py-3 text-sm font-black text-white hover:bg-blue-700"
+                    className="rounded-xl bg-neutral-900 px-5 py-3 text-sm font-semibold text-white hover:bg-neutral-700"
                   >
                     Login
                   </Link>
                   <Link
                     href="/register"
-                    className="rounded-2xl bg-white px-5 py-3 text-sm font-black text-blue-700 ring-1 ring-blue-100 hover:bg-blue-50"
+                    className="rounded-xl bg-white px-5 py-3 text-sm font-semibold text-neutral-700 ring-1 ring-neutral-100 hover:bg-neutral-100"
                   >
                     Register
                   </Link>
@@ -109,26 +48,26 @@ export default async function UploadPage() {
             <UploadForm />
 
             <aside className="space-y-5">
-              <div className="rounded-[1.75rem] border border-slate-200 bg-white p-6 shadow-soft">
+              <div className="rounded-xl border border-neutral-200 bg-white p-6 shadow-none">
                 <div className="mb-4 flex items-center gap-3">
-                  <div className="grid h-11 w-11 place-items-center rounded-2xl bg-blue-50 text-blue-600">
+                  <div className="grid h-11 w-11 place-items-center rounded-xl bg-neutral-100 text-neutral-700">
                     <ShieldCheck className="h-6 w-6" />
                   </div>
                   <div>
-                    <h2 className="text-lg font-black text-slate-950">Security Checks</h2>
-                    <p className="text-xs font-bold text-slate-500">Before admin review</p>
+                    <h2 className="text-lg font-semibold text-neutral-950">Before you share</h2>
+                    <p className="text-xs font-bold text-neutral-500">Submission guidelines</p>
                   </div>
                 </div>
 
-                <ul className="space-y-3 text-sm leading-6 text-slate-600">
+                <ul className="space-y-3 text-sm leading-6 text-neutral-600">
                   {[
-                    "Login required",
-                    "File extension validation",
-                    "MIME type validation",
-                    "Magic number/signature check",
-                    "Duplicate file hash check",
-                    "Status set to PENDING_REVIEW",
-                    "Admin approval before public visibility",
+                    "Sign in to continue",
+                    "Use a supported document format",
+                    "Check that the document opens correctly",
+                    "Share complete, readable files",
+                    "Avoid uploading the same document twice",
+                    "Track your submission in your profile",
+                    "Resources are reviewed before publication",
                   ].map((item) => (
                     <li key={item} className="flex items-start gap-2">
                       <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-green-600" />
@@ -138,14 +77,14 @@ export default async function UploadPage() {
                 </ul>
               </div>
 
-              <div className="rounded-[1.75rem] border border-slate-200 bg-white p-6 shadow-soft">
+              <div className="rounded-xl border border-neutral-200 bg-white p-6 shadow-none">
                 <div className="mb-4 flex items-center gap-3">
-                  <div className="grid h-11 w-11 place-items-center rounded-2xl bg-green-50 text-green-700">
+                  <div className="grid h-11 w-11 place-items-center rounded-xl bg-green-50 text-green-700">
                     <FileCheck2 className="h-6 w-6" />
                   </div>
                   <div>
-                    <h2 className="text-lg font-black text-slate-950">Allowed files</h2>
-                    <p className="text-xs font-bold text-slate-500">Academic documents only</p>
+                    <h2 className="text-lg font-semibold text-neutral-950">Allowed files</h2>
+                    <p className="text-xs font-bold text-neutral-500">Academic documents only</p>
                   </div>
                 </div>
 
@@ -153,22 +92,22 @@ export default async function UploadPage() {
                   {["PDF", "DOCX", "PPTX", "TXT"].map((item) => (
                     <span
                       key={item}
-                      className="rounded-full bg-slate-100 px-3 py-1 text-xs font-black text-slate-700"
+                      className="rounded-full bg-neutral-100 px-3 py-1 text-xs font-semibold text-neutral-700"
                     >
                       {item}
                     </span>
                   ))}
                 </div>
 
-                <p className="mt-4 text-sm leading-6 text-slate-600">
+                <p className="mt-4 text-sm leading-6 text-neutral-600">
                   Upload notes, previous year questions, lab files, assignments, and syllabus documents related to academics.
                 </p>
               </div>
 
-              <div className="rounded-[1.75rem] border border-red-100 bg-red-50 p-6 text-red-800 shadow-soft">
-                <div className="mb-3 flex items-center gap-3 font-black">
+              <div className="rounded-xl border border-red-100 bg-red-50 p-6 text-red-800 shadow-none">
+                <div className="mb-3 flex items-center gap-3 font-semibold">
                   <AlertTriangle className="h-6 w-6" />
-                  Auto-rejected uploads
+                  What not to upload
                 </div>
                 <p className="text-sm leading-6">
                   Images, videos, ZIP/RAR/7Z archives, executables, scripts, duplicates, and suspicious adult/vulgar text are rejected automatically.
