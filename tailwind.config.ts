@@ -9,7 +9,7 @@ const config: Config = {
   theme: {
     extend: {
       boxShadow: {
-        soft: "0 18px 40px rgba(15, 23, 42, 0.08)",
+        soft: "0 2px 8px rgba(0, 0, 0, 0.035)",
       },
       borderRadius: {
         "3xl": "1.75rem",

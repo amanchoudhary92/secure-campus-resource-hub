@@ -235,21 +235,21 @@ export function AdminTable({ resources }: { resources: ResourceRow[] }) {
   }
 
   return (
-    <div className="rounded-[1.75rem] border border-slate-200 bg-white shadow-soft">
-      <div className="border-b border-slate-100 p-5">
+    <div className="rounded-xl border border-neutral-200 bg-white shadow-none">
+      <div className="border-b border-neutral-100 p-5">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <h2 className="text-xl font-black text-slate-950">
+            <h2 className="text-xl font-semibold text-neutral-950">
               Upload Moderation Queue
             </h2>
-            <p className="mt-1 max-w-3xl text-sm leading-6 text-slate-500">
+            <p className="mt-1 max-w-3xl text-sm leading-6 text-neutral-500">
               Approve safe academic resources, reject unsafe files, block serious policy violations, or delete spam/test uploads.
             </p>
           </div>
 
           {message ? (
             <div
-              className={`flex items-start gap-2 rounded-2xl px-4 py-3 text-sm font-bold ${
+              className={`flex items-start gap-2 rounded-xl px-4 py-3 text-sm font-bold ${
                 message.tone === "success"
                   ? "bg-green-50 text-green-700 ring-1 ring-green-100"
                   : "bg-red-50 text-red-700 ring-1 ring-red-100"
@@ -267,7 +267,7 @@ export function AdminTable({ resources }: { resources: ResourceRow[] }) {
 
         <div className="mt-5 grid gap-3 md:grid-cols-[1fr_220px_140px]">
           <div className="relative">
-            <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+            <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-neutral-500" />
             <input
               value={query}
               onChange={(event) => setQuery(event.target.value)}
@@ -289,23 +289,23 @@ export function AdminTable({ resources }: { resources: ResourceRow[] }) {
           <button
             type="button"
             onClick={clearFilters}
-            className="rounded-2xl bg-slate-100 px-4 py-3 text-sm font-black text-slate-700 hover:bg-slate-200"
+            className="rounded-xl bg-neutral-100 px-4 py-3 text-sm font-semibold text-neutral-700 hover:bg-neutral-200"
           >
             Clear
           </button>
         </div>
 
-        <p className="mt-4 text-sm text-slate-500">
+        <p className="mt-4 text-sm text-neutral-500">
           Showing{" "}
-          <b className="text-slate-950">{filteredResources.length}</b> of{" "}
-          <b className="text-slate-950">{resources.length}</b> upload records
+          <b className="text-neutral-950">{filteredResources.length}</b> of{" "}
+          <b className="text-neutral-950">{resources.length}</b> upload records
         </p>
       </div>
 
       <div className="overflow-x-auto">
         <table className="w-full min-w-[1320px] text-left text-sm">
           <thead>
-            <tr className="border-b border-slate-100 bg-slate-50 text-xs uppercase tracking-wide text-slate-400">
+            <tr className="border-b border-neutral-100 bg-neutral-50 text-xs uppercase tracking-wide text-neutral-500">
               <th className="px-5 py-4">Resource</th>
               <th className="px-5 py-4">Uploader</th>
               <th className="px-5 py-4">Type</th>
@@ -325,16 +325,16 @@ export function AdminTable({ resources }: { resources: ResourceRow[] }) {
               return (
                 <tr
                   key={resource.id}
-                  className="border-b border-slate-100 align-top last:border-0 hover:bg-slate-50/70"
+                  className="border-b border-neutral-100 align-top last:border-0 hover:bg-neutral-50/70"
                 >
                   <td className="px-5 py-4">
-                    <p className="line-clamp-2 max-w-[280px] font-black text-slate-950">
+                    <p className="line-clamp-2 max-w-[280px] font-semibold text-neutral-950">
                       {resource.title}
                     </p>
-                    <p className="mt-1 text-xs font-bold text-slate-500">
+                    <p className="mt-1 text-xs font-bold text-neutral-500">
                       {resource.subject} • {resource.semester} Sem • {resource.branch}
                     </p>
-                    <p className="mt-1 text-xs text-slate-400">
+                    <p className="mt-1 text-xs text-neutral-500">
                       Uploaded: {formatDate(resource.created_at)}
                     </p>
 
@@ -343,7 +343,7 @@ export function AdminTable({ resources }: { resources: ResourceRow[] }) {
                         {resource.keywords.slice(0, 5).map((keyword) => (
                           <span
                             key={keyword}
-                            className="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-bold text-slate-600"
+                            className="rounded-full bg-neutral-100 px-2 py-0.5 text-[10px] font-bold text-neutral-600"
                           >
                             {keyword}
                           </span>
@@ -352,27 +352,27 @@ export function AdminTable({ resources }: { resources: ResourceRow[] }) {
                     ) : null}
                   </td>
 
-                  <td className="px-5 py-4 text-slate-600">
-                    <div className="font-bold text-slate-700">
+                  <td className="px-5 py-4 text-neutral-600">
+                    <div className="font-bold text-neutral-700">
                       {resource.uploaded_by_name || "Unknown"}
                     </div>
-                    <div className="mt-1 max-w-[220px] truncate text-xs text-slate-400">
+                    <div className="mt-1 max-w-[220px] truncate text-xs text-neutral-500">
                       {resource.uploaded_by_email || "-"}
                     </div>
                   </td>
 
                   <td className="px-5 py-4">
-                    <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-black uppercase text-slate-700 ring-1 ring-slate-200">
+                    <span className="rounded-full bg-neutral-100 px-3 py-1 text-xs font-semibold uppercase text-neutral-700 ring-1 ring-neutral-200">
                       {resource.file_type || "file"}
                     </span>
-                    <p className="mt-2 max-w-[160px] truncate text-xs text-slate-400">
+                    <p className="mt-2 max-w-[160px] truncate text-xs text-neutral-500">
                       {resource.file_name || "-"}
                     </p>
                   </td>
 
                   <td className="px-5 py-4">
                     <span
-                      className={`rounded-full px-3 py-1 text-xs font-black ring-1 ${statusClass(resource.status)}`}
+                      className={`rounded-full px-3 py-1 text-xs font-semibold ring-1 ${statusClass(resource.status)}`}
                     >
                       {resource.status}
                     </span>
@@ -380,16 +380,16 @@ export function AdminTable({ resources }: { resources: ResourceRow[] }) {
 
                   <td className="px-5 py-4">
                     <span
-                      className={`rounded-full px-3 py-1 text-xs font-black ring-1 ${summaryStatusClass(resource.summary_status)}`}
+                      className={`rounded-full px-3 py-1 text-xs font-semibold ring-1 ${summaryStatusClass(resource.summary_status)}`}
                     >
                       {resource.summary_status || "NOT_RUN"}
                     </span>
-                    <p className="mt-2 line-clamp-4 max-w-[340px] text-xs leading-5 text-slate-600">
+                    <p className="mt-2 line-clamp-4 max-w-[340px] text-xs leading-5 text-neutral-600">
                       {resource.summary || "No summary generated. Review the file manually."}
                     </p>
                   </td>
 
-                  <td className="max-w-[280px] px-5 py-4 text-sm leading-6 text-slate-600">
+                  <td className="max-w-[280px] px-5 py-4 text-sm leading-6 text-neutral-600">
                     {resource.moderation_reason || "No moderation note yet."}
                   </td>
 
@@ -399,13 +399,13 @@ export function AdminTable({ resources }: { resources: ResourceRow[] }) {
                         href={`/api/admin/resources/${resource.id}/download`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 rounded-2xl bg-slate-100 px-3 py-2 text-xs font-black text-slate-700 hover:bg-slate-200"
+                        className="inline-flex items-center gap-2 rounded-xl bg-neutral-100 px-3 py-2 text-xs font-semibold text-neutral-700 hover:bg-neutral-200"
                       >
                         <Eye className="h-3.5 w-3.5" />
                         Open
                       </a>
                     ) : (
-                      <span className="text-xs text-slate-400">No file</span>
+                      <span className="text-xs text-neutral-500">No file</span>
                     )}
                   </td>
 
@@ -416,7 +416,7 @@ export function AdminTable({ resources }: { resources: ResourceRow[] }) {
                           <button
                             disabled={isLoading}
                             onClick={() => action(resource.id, "approve")}
-                            className="inline-flex items-center gap-1 rounded-xl bg-green-600 px-3 py-2 text-xs font-black text-white hover:bg-green-700 disabled:opacity-60"
+                            className="inline-flex items-center gap-1 rounded-xl bg-green-600 px-3 py-2 text-xs font-semibold text-white hover:bg-green-700 disabled:opacity-60"
                           >
                             {loadingId === resource.id ? (
                               <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -429,7 +429,7 @@ export function AdminTable({ resources }: { resources: ResourceRow[] }) {
                           <button
                             disabled={isLoading}
                             onClick={() => action(resource.id, "reject")}
-                            className="inline-flex items-center gap-1 rounded-xl bg-amber-100 px-3 py-2 text-xs font-black text-amber-800 hover:bg-amber-200 disabled:opacity-60"
+                            className="inline-flex items-center gap-1 rounded-xl bg-amber-100 px-3 py-2 text-xs font-semibold text-amber-800 hover:bg-amber-200 disabled:opacity-60"
                           >
                             <XCircle className="h-3.5 w-3.5" />
                             Reject
@@ -438,14 +438,14 @@ export function AdminTable({ resources }: { resources: ResourceRow[] }) {
                           <button
                             disabled={isLoading}
                             onClick={() => action(resource.id, "block")}
-                            className="inline-flex items-center gap-1 rounded-xl bg-red-100 px-3 py-2 text-xs font-black text-red-700 hover:bg-red-200 disabled:opacity-60"
+                            className="inline-flex items-center gap-1 rounded-xl bg-red-100 px-3 py-2 text-xs font-semibold text-red-700 hover:bg-red-200 disabled:opacity-60"
                           >
                             <ShieldAlert className="h-3.5 w-3.5" />
                             Block
                           </button>
                         </>
                       ) : (
-                        <span className="rounded-xl bg-slate-100 px-3 py-2 text-xs font-black text-slate-500">
+                        <span className="rounded-xl bg-neutral-100 px-3 py-2 text-xs font-semibold text-neutral-500">
                           Reviewed
                         </span>
                       )}
@@ -453,7 +453,7 @@ export function AdminTable({ resources }: { resources: ResourceRow[] }) {
                       <button
                         disabled={isLoading}
                         onClick={() => deleteResource(resource.id, resource.title)}
-                        className="inline-flex items-center gap-1 rounded-xl bg-red-600 px-3 py-2 text-xs font-black text-white hover:bg-red-700 disabled:opacity-60"
+                        className="inline-flex items-center gap-1 rounded-xl bg-red-600 px-3 py-2 text-xs font-semibold text-white hover:bg-red-700 disabled:opacity-60"
                       >
                         <Trash2 className="h-3.5 w-3.5" />
                         Delete
@@ -468,7 +468,7 @@ export function AdminTable({ resources }: { resources: ResourceRow[] }) {
                               resource.uploaded_by_name || "this user"
                             )
                           }
-                          className="inline-flex items-center gap-1 rounded-xl bg-slate-900 px-3 py-2 text-xs font-black text-white hover:bg-slate-800 disabled:opacity-60"
+                          className="inline-flex items-center gap-1 rounded-xl bg-neutral-900 px-3 py-2 text-xs font-semibold text-white hover:bg-neutral-800 disabled:opacity-60"
                         >
                           <UserX className="h-3.5 w-3.5" />
                           Block User
@@ -484,7 +484,7 @@ export function AdminTable({ resources }: { resources: ResourceRow[] }) {
               <tr>
                 <td
                   colSpan={8}
-                  className="px-5 py-12 text-center text-sm text-slate-500"
+                  className="px-5 py-12 text-center text-sm text-neutral-500"
                 >
                   No upload records found for the selected filters.
                 </td>

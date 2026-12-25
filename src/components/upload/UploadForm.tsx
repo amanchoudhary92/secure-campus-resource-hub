@@ -107,36 +107,36 @@ export function UploadForm() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="grid gap-5 rounded-[1.75rem] border border-slate-200 bg-white p-5 shadow-soft md:p-6"
+      className="grid gap-5 rounded-xl border border-neutral-200 bg-white p-5 shadow-none md:p-6"
     >
-      <div className="flex flex-col gap-3 border-b border-slate-100 pb-5 md:flex-row md:items-start md:justify-between">
+      <div className="flex flex-col gap-3 border-b border-neutral-100 pb-5 md:flex-row md:items-start md:justify-between">
         <div>
-          <div className="inline-flex items-center gap-2 rounded-full bg-blue-50 px-3 py-1 text-xs font-black uppercase tracking-wide text-blue-700">
+          <div className="inline-flex items-center gap-2 rounded-full bg-neutral-100 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-neutral-700">
             <UploadCloud className="h-3.5 w-3.5" />
             Academic upload
           </div>
-          <h2 className="mt-3 text-2xl font-black text-slate-950">
+          <h2 className="mt-3 text-2xl font-semibold text-neutral-950">
             Resource Details
           </h2>
-          <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-600">
+          <p className="mt-2 max-w-2xl text-sm leading-6 text-neutral-600">
             Upload academic documents only. Files are validated on the frontend first, then checked again on the server before being sent for admin approval.
           </p>
         </div>
 
-        <div className="rounded-2xl bg-green-50 px-4 py-3 text-xs font-black text-green-700 ring-1 ring-green-100">
+        <div className="rounded-xl bg-green-50 px-4 py-3 text-xs font-semibold text-green-700 ring-1 ring-green-100">
           Status after upload: PENDING_REVIEW
         </div>
       </div>
 
-      <label className="group grid cursor-pointer place-items-center rounded-[1.5rem] border-2 border-dashed border-slate-300 bg-slate-50 px-5 py-10 text-center transition hover:border-blue-500 hover:bg-blue-50">
-        <div className="grid h-16 w-16 place-items-center rounded-3xl bg-white text-blue-600 shadow-sm ring-1 ring-blue-100 transition group-hover:scale-105">
+      <label className="group grid cursor-pointer place-items-center rounded-xl border-2 border-dashed border-neutral-300 bg-neutral-50 px-5 py-10 text-center transition hover:border-neutral-700 hover:bg-neutral-100">
+        <div className="grid h-16 w-16 place-items-center rounded-xl bg-white text-neutral-700 shadow-none ring-1 ring-neutral-100 transition group-hover:scale-105">
           <FileUp className="h-8 w-8" />
         </div>
 
-        <span className="mt-4 text-lg font-black text-slate-950">
+        <span className="mt-4 text-lg font-semibold text-neutral-950">
           Click to choose academic file
         </span>
-        <span className="mt-2 text-sm font-medium text-slate-500">
+        <span className="mt-2 text-sm font-medium text-neutral-500">
           PDF, DOCX, PPTX, TXT only
         </span>
 
@@ -168,7 +168,7 @@ export function UploadForm() {
 
       {filePreview && (
         <div
-          className={`rounded-2xl p-4 text-sm ${
+          className={`rounded-xl p-4 text-sm ${
             filePreview.result.allowed
               ? "bg-green-50 text-green-800 ring-1 ring-green-100"
               : "bg-red-50 text-red-800 ring-1 ring-red-100"
@@ -182,7 +182,7 @@ export function UploadForm() {
             )}
 
             <div>
-              <p className="font-black">
+              <p className="font-semibold">
                 {filePreview.file.name}
               </p>
               <p className="mt-1 text-xs font-bold opacity-80">
@@ -200,12 +200,12 @@ export function UploadForm() {
 
       {state.message && (
         <div
-          className={`flex items-start gap-3 rounded-2xl p-4 text-sm font-semibold leading-6 ${
+          className={`flex items-start gap-3 rounded-xl p-4 text-sm font-semibold leading-6 ${
             state.status === "success"
               ? "bg-green-50 text-green-700 ring-1 ring-green-100"
               : state.status === "error"
                 ? "bg-red-50 text-red-700 ring-1 ring-red-100"
-                : "bg-blue-50 text-blue-700 ring-1 ring-blue-100"
+                : "bg-neutral-100 text-neutral-700 ring-1 ring-neutral-100"
           }`}
         >
           {state.status === "validating" ? (
@@ -221,7 +221,7 @@ export function UploadForm() {
 
       <div className="grid gap-4 md:grid-cols-2">
         <div className="md:col-span-2">
-          <label className="mb-2 block text-sm font-black text-slate-700">
+          <label className="mb-2 block text-sm font-semibold text-neutral-700">
             Title
           </label>
           <input
@@ -233,7 +233,7 @@ export function UploadForm() {
         </div>
 
         <div className="md:col-span-2">
-          <label className="mb-2 block text-sm font-black text-slate-700">
+          <label className="mb-2 block text-sm font-semibold text-neutral-700">
             Description
           </label>
           <textarea
@@ -246,7 +246,7 @@ export function UploadForm() {
         </div>
 
         <div>
-          <label className="mb-2 block text-sm font-black text-slate-700">
+          <label className="mb-2 block text-sm font-semibold text-neutral-700">
             Branch
           </label>
           <select name="branch" className="input">
@@ -259,7 +259,7 @@ export function UploadForm() {
         </div>
 
         <div>
-          <label className="mb-2 block text-sm font-black text-slate-700">
+          <label className="mb-2 block text-sm font-semibold text-neutral-700">
             Semester
           </label>
           <select name="semester" className="input">
@@ -275,7 +275,7 @@ export function UploadForm() {
         </div>
 
         <div>
-          <label className="mb-2 block text-sm font-black text-slate-700">
+          <label className="mb-2 block text-sm font-semibold text-neutral-700">
             Subject
           </label>
           <input
@@ -287,7 +287,7 @@ export function UploadForm() {
         </div>
 
         <div>
-          <label className="mb-2 block text-sm font-black text-slate-700">
+          <label className="mb-2 block text-sm font-semibold text-neutral-700">
             Resource Type
           </label>
           <select name="resourceType" className="input">
@@ -300,7 +300,7 @@ export function UploadForm() {
         </div>
 
         <div className="md:col-span-2">
-          <label className="mb-2 block text-sm font-black text-slate-700">
+          <label className="mb-2 block text-sm font-semibold text-neutral-700">
             Tags
           </label>
           <input
@@ -308,7 +308,7 @@ export function UploadForm() {
             className="input"
             placeholder="DBMS, SQL, Normalization"
           />
-          <p className="mt-2 text-xs font-bold text-slate-500">
+          <p className="mt-2 text-xs font-bold text-neutral-500">
             Separate tags with commas. The system may also add keywords from the existing document summary flow.
           </p>
         </div>
@@ -316,8 +316,8 @@ export function UploadForm() {
         <input type="hidden" name="turnstileToken" value="" />
       </div>
 
-      <div className="rounded-2xl bg-blue-50 p-4 text-sm leading-6 text-blue-800 ring-1 ring-blue-100">
-        <div className="mb-1 flex items-center gap-2 font-black">
+      <div className="rounded-xl bg-neutral-100 p-4 text-sm leading-6 text-neutral-700 ring-1 ring-neutral-100">
+        <div className="mb-1 flex items-center gap-2 font-semibold">
           <ShieldCheck className="h-5 w-5" />
           Automatic Safety Rules
         </div>
@@ -327,7 +327,7 @@ export function UploadForm() {
       <button
         type="submit"
         disabled={!canSubmit}
-        className="inline-flex items-center justify-center gap-2 rounded-2xl bg-blue-600 px-5 py-4 text-sm font-black text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-70"
+        className="inline-flex items-center justify-center gap-2 rounded-xl bg-neutral-900 px-5 py-4 text-sm font-semibold text-white transition hover:bg-neutral-700 disabled:cursor-not-allowed disabled:opacity-70"
       >
         {state.status === "validating" ? (
           <Loader2 className="h-5 w-5 animate-spin" />
