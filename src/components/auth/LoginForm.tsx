@@ -39,8 +39,8 @@ export function LoginForm() {
   return (
     <form onSubmit={handleSubmit} className="mx-auto grid max-w-md gap-4 rounded-xl border border-neutral-200 bg-white p-6 shadow-none">
       <div>
-        <h1 className="text-3xl font-semibold text-neutral-950">Login</h1>
-        <p className="mt-2 text-sm text-neutral-500">Login as student or admin using email and password.</p>
+        <h1 className="text-3xl font-semibold text-neutral-950">Welcome back.</h1>
+        <p className="mt-2 text-sm text-neutral-500">Sign in to your CampusHub account.</p>
       </div>
       {message && <div className="rounded-xl bg-red-50 p-4 text-sm font-bold text-red-700">{message}</div>}
       <div>
