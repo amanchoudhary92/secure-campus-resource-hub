@@ -1,5 +1,6 @@
 "use client";
 
+import {Wave} from "@/components/ui/Wave";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { type FormEvent, useEffect, useState } from "react";
@@ -62,7 +63,7 @@ export function AppShell({ children, dashboardWelcome = false }: { children: Rea
     : "?";
 
   return (
-    <div className="ch-shell ch6-shell min-h-screen" data-workspace-page={pathname}>
+    <div className="ch-shell ch6-shell min-h-screen" data-v8={["/dashboard","/resources","/requests","/upload","/profile"].includes(pathname)?"on":undefined} data-workspace-page={pathname}>
       <aside className="ch-sidebar ch6-sidebar border-b border-neutral-200 bg-white lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col lg:border-b-0 lg:border-r">
         <div className="flex items-center justify-between px-5 py-5 lg:px-5 lg:py-6">
           <Link href="/dashboard" className="flex items-center gap-2.5 text-xl font-bold tracking-tight text-neutral-950">
@@ -107,7 +108,7 @@ export function AppShell({ children, dashboardWelcome = false }: { children: Rea
           {profile ? <Link href="/profile" aria-label="Open profile" className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-neutral-900 text-sm font-semibold text-white">{initials}</Link> : <Link href="/login" className="ui-secondary shrink-0"><LogIn className="h-4 w-4" /> Login</Link>}
         </header>
         <div className="ch-content ch6-content flex-1">
-          {dashboardWelcome && <div className="ch6-welcome ch-enter"><div className="min-w-0"><p className="ch6-welcome-date">YOUR PERSONAL WORKSPACE</p><h1 className="ch-v4-welcome ch6-welcome-title">{profile?.full_name?.trim() ? `Welcome back, ${profile.full_name.trim().split(/\s+/)[0]}!` : profileLoading ? "Welcome back!" : "Welcome to CampusHub."}</h1><p className="mt-2 max-w-xl text-sm leading-6 text-neutral-600">Ready to learn, explore and grow today? Let's make it count.</p></div><Link href="/upload" className="ui-primary"><UploadCloud className="h-4 w-4"/> Share a resource</Link></div>}
+          {dashboardWelcome && <div className="ch6-welcome ch-enter v8-hero"><Wave/><div className="min-w-0"><h1 className="ch-v4-welcome ch6-welcome-title">{profile?.full_name?.trim() ? `Welcome back, ${profile.full_name.trim().split(/\s+/)[0]}.` : profileLoading ? "Welcome back!" : "Welcome to CampusHub."}</h1><p className="mt-2 max-w-xl text-sm leading-6 text-neutral-600">Find study material, share your notes or ask your classmates for help.</p></div><Link href="/upload" className="ui-primary"><UploadCloud className="h-4 w-4"/> Share a resource</Link></div>}
           {children}
         </div>
         <footer className="ch-v4-footer border-t border-neutral-200 bg-white px-4 py-5 sm:px-6 lg:px-9" aria-label="Workspace footer"><div className="mx-auto flex max-w-[1500px] flex-wrap items-center justify-between gap-4 text-xs text-neutral-600"><span>© {new Date().getFullYear()} CampusHub. All rights reserved.</span><nav aria-label="Footer navigation" className="flex flex-wrap gap-x-5 gap-y-2"><Link href="/">Home</Link><Link href="/resources">Resources</Link><Link href="/requests">Requests</Link></nav></div></footer>
