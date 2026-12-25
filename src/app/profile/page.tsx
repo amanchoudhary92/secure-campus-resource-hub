@@ -1,3 +1,4 @@
+import {Wave} from "@/components/ui/Wave";
 import Link from "next/link";
 import {
   AlertTriangle,
@@ -42,7 +43,7 @@ export default async function ProfilePage() {
           <h1 className="mt-4 text-3xl font-semibold">Login required</h1>
           <p className="mt-2 max-w-2xl text-sm leading-6">
             Please login to view your profile, account details, upload history,
-            and admin review status.
+            and feedback.
           </p>
 
           <Link
@@ -107,8 +108,8 @@ export default async function ProfilePage() {
   return (
     <AppShell>
       <section className="space-y-6">
-        <div className="overflow-hidden rounded-xl border border-neutral-200 bg-neutral-50 p-6 text-neutral-950 shadow-none md:p-8">
-          <div className="grid gap-6 lg:grid-cols-[1.5fr_1fr] lg:items-center">
+        <div className="v8-hero overflow-hidden rounded-xl border border-neutral-200 bg-neutral-50 p-6 text-neutral-950 shadow-none md:p-8">
+          <Wave/><div className="grid gap-6 lg:grid-cols-[1.5fr_1fr] lg:items-center">
             <div>
               <div className="inline-flex items-center gap-2 rounded-full bg-neutral-100 px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-neutral-600 ring-1 ring-neutral-200">
                 <UserRound className="h-4 w-4" />
