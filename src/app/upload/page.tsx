@@ -11,7 +11,7 @@ export default async function UploadPage() {
   return (
     <AppShell>
       <section className="space-y-6">
-        <WorkspaceHero kind="upload" title="Share knowledge. Help others grow." description="Give your study materials a second life. Contribute useful notes, question papers and academic documents to your campus." actions={<>{session ? <a href="#upload-form" className="ui-primary">Start upload <span aria-hidden="true">→</span></a> : <a href="/login" className="ui-primary">Sign in <span aria-hidden="true">→</span></a>}<a href="/resources" className="ui-secondary">Browse resources</a></>}/>
+        <WorkspaceHero kind="upload" title="Share your notes." description="Upload notes, question papers or lab files for your classmates." actions={<>{session ? <a href="#upload-form" className="ui-primary">Start upload <span aria-hidden="true">→</span></a> : <a href="/login" className="ui-primary">Sign in <span aria-hidden="true">→</span></a>}<a href="/resources" className="ui-secondary">Browse resources</a></>}/>
 
         {!session ? (
           <div className="rounded-xl border border-amber-200 bg-amber-50 p-8 text-amber-900 shadow-none">
