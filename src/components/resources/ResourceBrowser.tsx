@@ -174,7 +174,7 @@ export function ResourceBrowser({
         <p>
           Showing{" "}
           <b className="text-neutral-950">{filteredResources.length}</b> of{" "}
-          <b className="text-neutral-950">{resources.length}</b> approved resources
+          <b className="text-neutral-950">{resources.length}</b> resources
         </p>
 
         <div className="inline-flex items-center gap-2 rounded-full bg-neutral-50 px-3 py-2 text-xs font-semibold text-neutral-600">

@@ -37,7 +37,7 @@ export default async function ResourcesPage({ searchParams }: ResourcesPageProps
   return (
     <AppShell>
       <section className="space-y-6">
-        <WorkspaceHero kind="resources" title="Find the right study material." description="Explore notes, previous-year question papers, lab files and academic resources for your semester." actions={<><a href="/upload" className="ui-primary">Share a resource <span aria-hidden="true">→</span></a><a href="/requests" className="ui-secondary">Request material</a></>} metrics={<><span><strong>{totalResources}</strong> Resources</span><span><strong>{totalSubjects}</strong> Subjects</span><span><strong>{pdfResources}</strong> PDFs</span></>}/>
+        <WorkspaceHero kind="resources" title="Explore study material." description="Find notes, past papers and lab files for your semester." actions={<><a href="/upload" className="ui-primary">Share a resource <span aria-hidden="true">→</span></a><a href="/requests" className="ui-secondary">Request material</a></>} metrics={<><span><strong>{totalResources}</strong> Resources</span><span><strong>{totalSubjects}</strong> Subjects</span><span><strong>{pdfResources}</strong> PDFs</span></>}/>
 
         <ResourceBrowser resources={resources} initialQuery={initialQuery} />
       </section>
