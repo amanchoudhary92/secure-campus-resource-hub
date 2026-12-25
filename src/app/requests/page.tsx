@@ -16,7 +16,7 @@ export default async function RequestsPage() {
   return (
     <AppShell>
       <section className="space-y-6">
-        <WorkspaceHero kind="requests" title="Find what you’re missing." description="Can’t find the material you need? Ask your campus community, discover existing requests and help others learn." actions={<>{session ? <a href="#request-board" className="ui-primary">View requests <span aria-hidden="true">→</span></a> : <a href="/login" className="ui-primary">Sign in <span aria-hidden="true">→</span></a>}<a href="/resources" className="ui-secondary">Browse resources</a></>} metrics={<span><strong>{requests.length}</strong> Requests</span>}/>
+        <WorkspaceHero kind="requests" title="Ask your campus." description="Request missing study material or help a classmate find it." actions={<>{session ? <a href="#request-board" className="ui-primary">View requests <span aria-hidden="true">→</span></a> : <a href="/login" className="ui-primary">Sign in <span aria-hidden="true">→</span></a>}<a href="/resources" className="ui-secondary">Browse resources</a></>} metrics={<span><strong>{requests.length}</strong> Requests</span>}/>
 
         {!session ? (
           <div className="rounded-xl border border-amber-200 bg-amber-50 p-8 text-amber-900 shadow-none">
